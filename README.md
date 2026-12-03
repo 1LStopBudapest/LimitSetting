@@ -31,11 +31,9 @@ scram b
 Get the limit directory
 
 ```
-git clone -b ExpectedLimitMC git@github.com:1LStopBudapest/LimitSetting.git
+git clone -b LimitPlotExt git@github.com:1LStopBudapest/LimitSetting.git
 
 cd LimitSetting
-mkdir DataCard
-
 ```
 
 Now we calculate the limit with the usual systematics included. Combine tool basically calculate the r value (signal strength) for each signal mass point. After this step, the task is to extract the exclusion contour and also plotting the exclusion limit.
@@ -105,8 +103,12 @@ run DrawPaletteLabel() (set Z axis text)
 Limit comparison scripts
 
 Now since we already described how the temp limit plot is made starting from the output root file from each signal point. Here we add an extra set of scripts to make comparison limit plot inside PlotSMSExt directory. Presently, it compares two limits and the specification need to be provided in the config file namely T2tt_dm_SUSExt.cfg. The running script, python/makeSMSplots.py has also been modified to include both limits. Usually the naming of the root file containing the limit has this format limit_scan_T2tt.root. Now for comparison, root file name first need to be modified as limit_scan_T2tt_compare1.root where extension compare1 could be any choosen string. Similarly root file for second one needs to be modified. Now these root file names also need to be properly mentioned in config/T2tt_dm_SUSExt.cfg file.
+
+To add the brief description of each type of limits on lilit plots, we need to modify DrawLegend() inside python/smsPlotABS.py. Find textLimits1 and textLimits1 inside the DrawLegend() function (around line 180 and 242) and add phrase to dercribe the cut or selection for the limit.
+
 Finally, run the following command in PlotsSMSExt directory.
 
 ```
+cd PlotSMSExt
 python3 python/makeSMSplots.py config/T2tt_dm_SUSExt.cfg T2ttExt
 ```

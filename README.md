@@ -104,4 +104,9 @@ run DrawPaletteLabel() (set Z axis text)
 
 Limit comparison scripts
 
-Now since we already described how the temp limit plot is made starting from the output root file from each signal point. Here we add an extra set of scripts to make comparison limit plot inside PlotSMSExt directory. Presently, it compares two limits and the specification need to be provided in the config file namely T2tt_dm_SUSExt.cfg. Later more generic script can be added out of the existing scripts.
+Now since we already described how the temp limit plot is made starting from the output root file from each signal point. Here we add an extra set of scripts to make comparison limit plot inside PlotSMSExt directory. Presently, it compares two limits and the specification need to be provided in the config file namely T2tt_dm_SUSExt.cfg. The running script, python/makeSMSplots.py has also been modified to include both limits. Usually the naming of the root file containing the limit has this format limit_scan_T2tt.root. Now for comparison, root file name first need to be modified as limit_scan_T2tt_compare1.root where extension compare1 could be any choosen string. Similarly root file for second one needs to be modified. Now these root file names also need to be properly mentioned in config/T2tt_dm_SUSExt.cfg file.
+Finally, run the following command in PlotsSMSExt directory.
+
+```
+python3 python/makeSMSplots.py config/T2tt_dm_SUSExt.cfg T2ttExt
+```
